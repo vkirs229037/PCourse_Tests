@@ -5,8 +5,10 @@
 
 import igraph as ig
 
-def dijkstra(g: ig.Graph, s: int, t: int):
+def dijkstra(fname: str, s: int, t: int):
+    g = ig.Graph.Read_Adjacency(f=fname, attribute="w", sep=",", mode="undirected")
     return g.distances(s, t, weights="w", algorithm="dijkstra")[0][0]
 
-def bellman_ford(g: ig.Graph, s: int, t: int):
+def bellman_ford(fname: str, s: int, t: int):
+    g = ig.Graph.Read_Adjacency(f=fname, attribute="w", sep=",", mode="undirected")
     return g.distances(s, t, weights="w", algorithm="bellman_ford")[0][0]
